@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-site-to-site-vpn"
+version = "1.0.0"
+description = "Site-to-Site VPN implementation with AWS VPN Gateway and simulated on-premises environment using Pulumi IaC"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    {name = "Scott Penry", email = "scottpenry@comcast.net"}
+]
+keywords = [
+    "aws", "vpn", "site-to-site-vpn", "hybrid-cloud", "pulumi",
+    "infrastructure-as-code", "ipsec", "bgp", "networking", "strongswan"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "pulumi>=3.0.0",
+    "pulumi-aws>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+    "ruff>=0.5.0",
+    "mypy>=1.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Sparty-5A/aws-site-to-site-vpn"
+Documentation = "https://github.com/Sparty-5A/aws-site-to-site-vpn#readme"
+Repository = "https://github.com/Sparty-5A/aws-site-to-site-vpn"
+Issues = "https://github.com/Sparty-5A/aws-site-to-site-vpn/issues"
+
+[tool.black]
+line-length = 100
+target-version = ["py312", "py313"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  __pycache__
+  | \.git
+  | \.venv
+  | venv
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+]
+exclude = [
+    ".venv",
+    "venv",
+    ".git",
+    "__pycache__",
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

@@ -1,0 +1,3 @@
+name: aws-vpn
+runtime: python
+description: AWS VPC with VPN connection
